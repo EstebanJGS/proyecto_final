@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es" class="light-style layout-menu-fixed" dir="ltr" data-theme="theme-default"
+      th:attr="data-assets-path=@{/dist/}" data-template="vertical-menu-template-free"
+      xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Carreras - SiReSe', true)}"></head>
+<body>
+<div class="layout-wrapper layout-content-navbar">
+    <div class="layout-container">
+        <aside th:replace="~{fragments/sidebar :: sidebar('carreras')}"></aside>
+
+        <div class="layout-page">
+            <nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+            <div class="content-wrapper">
+                <div class="container-xxl flex-grow-1 container-p-y">
+
+                    <h4 class="fw-bold py-3 mb-4">Mantenimiento de Carreras</h4>
+
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">Listado de Carreras</h5>
+                            <button type="button" class="btn btn-success" id="btnNuevaCarrera">
+                                <i class="bx bx-plus me-1"></i> Nueva
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table id="tablaCarreras" class="table table-hover" style="width:100%">
+                                    <thead>
+                                    <tr>
+                                        <th>Nombre</th>
+                                        <th>Semestres</th>
+                                        <th class="text-center">Acciones</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <footer class="content-footer footer bg-footer-theme">
+                    <div class="container-xxl py-2"><span class="text-muted">SiReSe &copy; 2026 - UPIIZ IPN</span></div>
+                </footer>
+                <div class="content-backdrop fade"></div>
+            </div>
+        </div>
+    </div>
+    <div class="layout-overlay layout-menu-toggle"></div>
+</div>
+
+<!-- ============ MODAL ALTA / EDICION ============ -->
+<div class="modal fade" id="modalCarrera" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <form id="formCarrera" novalidate>
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalCarreraTitulo">Agregar Carrera</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="carreraId"/>
+                    <div class="mb-3">
+                        <label for="nombre" class="form-label">Nombre</label>
+                        <input type="text" class="form-control" id="nombre" required minlength="3"/>
+                        <div class="invalid-feedback">El nombre es obligatorio (min 3 caracteres).</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="semestres" class="form-label">Semestres</label>
+                        <input type="number" class="form-control" id="semestres" required min="1" max="20"/>
+                        <div class="invalid-feedback">Indica el numero de semestres (1 a 20).</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="observaciones" class="form-label">Observaciones</label>
+                        <textarea class="form-control" id="observaciones" rows="3"
+                                  placeholder="La titulacion puede ser por Proyecto..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary" id="btnGuardarCarrera">Guardar</button>
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ============ MODAL ELIMINAR ============ -->
+<div class="modal fade" id="modalEliminarCarrera" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Eliminar carrera</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-0">Esta seguro de eliminar la carrera de
+                    <strong id="nombreCarreraEliminar"></strong>?</p>
+                <input type="hidden" id="carreraIdEliminar"/>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" id="btnConfirmarEliminarCarrera">Eliminar</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<th:block th:replace="~{fragments/scripts :: scripts(true, '/dist/js/crud-carreras.js')}"></th:block>
+</body>
+</html>

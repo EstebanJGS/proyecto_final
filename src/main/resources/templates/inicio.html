@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es" class="light-style layout-menu-fixed" dir="ltr" data-theme="theme-default"
+      th:attr="data-assets-path=@{/dist/}" data-template="vertical-menu-template-free"
+      xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Inicio - SiReSe', false)}"></head>
+<body>
+<div class="layout-wrapper layout-content-navbar">
+    <div class="layout-container">
+        <aside th:replace="~{fragments/sidebar :: sidebar('inicio')}"></aside>
+
+        <div class="layout-page">
+            <nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+            <div class="content-wrapper">
+                <div class="container-xxl flex-grow-1 container-p-y">
+
+                    <h4 class="fw-bold py-3 mb-4">Panel de control - SiReSe</h4>
+
+                    <div class="row">
+                        <div class="col-lg-6 col-md-6 mb-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar me-3">
+                                            <span class="avatar-initial rounded bg-label-primary">
+                                                <i class="bx bx-user fs-3"></i></span>
+                                        </div>
+                                        <div>
+                                            <span class="d-block text-muted">Aspirantes registrados</span>
+                                            <h3 class="mb-0" th:text="${totalAspirantes}">0</h3>
+                                        </div>
+                                    </div>
+                                    <a th:href="@{/aspirantes}" class="btn btn-sm btn-outline-primary mt-3">
+                                        Ver listado</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6 col-md-6 mb-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar me-3">
+                                            <span class="avatar-initial rounded bg-label-success">
+                                                <i class="bx bx-book fs-3"></i></span>
+                                        </div>
+                                        <div>
+                                            <span class="d-block text-muted">Carreras disponibles</span>
+                                            <h3 class="mb-0" th:text="${totalCarreras}">0</h3>
+                                        </div>
+                                    </div>
+                                    <a th:href="@{/carreras}" class="btn btn-sm btn-outline-success mt-3">
+                                        Administrar carreras</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Bienvenido(a), <span th:text="${nombreUsuario}">Admin</span></h5>
+                            <p class="card-text">
+                                Desde este panel puedes administrar las <a th:href="@{/carreras}">carreras</a>,
+                                dar seguimiento a los <a th:href="@{/aspirantes}">aspirantes</a> y generar sus
+                                <a th:href="@{/constancias}">constancias</a> en PDF.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <footer class="content-footer footer bg-footer-theme">
+                    <div class="container-xxl py-2">
+                        <span class="text-muted">SiReSe &copy; 2026 - UPIIZ IPN</span>
+                    </div>
+                </footer>
+                <div class="content-backdrop fade"></div>
+            </div>
+        </div>
+    </div>
+    <div class="layout-overlay layout-menu-toggle"></div>
+</div>
+
+<th:block th:replace="~{fragments/scripts :: scripts(false, null)}"></th:block>
+</body>
+</html>

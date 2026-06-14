@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!-- ============ SCRIPTS COMUNES ============ -->
+<th:block th:fragment="scripts(dataTables, pageJs)">
+    <!-- Core JS de la plantilla Sneat -->
+    <script th:src="@{/dist/vendor/libs/jquery/jquery.js}"></script>
+    <script th:src="@{/dist/vendor/libs/popper/popper.js}"></script>
+    <script th:src="@{/dist/vendor/js/bootstrap.js}"></script>
+    <script th:src="@{/dist/vendor/libs/perfect-scrollbar/perfect-scrollbar.js}"></script>
+    <script th:src="@{/dist/vendor/js/menu.js}"></script>
+    <script th:src="@{/dist/js/main.js}"></script>
+
+    <!-- DataTables (con botones Copy/CSV/Excel) -->
+    <script th:if="${dataTables}" th:src="@{/plugins/datatables/datatables.min.js}"></script>
+
+    <!-- Utilidades compartidas (toasts, idioma DataTables) -->
+    <script th:src="@{/dist/js/util.js}"></script>
+
+    <!-- JS propio de la pagina -->
+    <script th:if="${pageJs != null}" th:src="@{${pageJs}}"></script>
+</th:block>
+</body>
+</html>

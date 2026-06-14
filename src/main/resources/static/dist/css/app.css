@@ -1,0 +1,22 @@
+/* Estilos propios SiReSe */
+.dataTables_wrapper .dt-buttons .btn {
+    margin-right: .35rem;
+}
+
+.dt-button {
+    border-radius: .375rem;
+}
+
+table#tablaCarreras td,
+table#tablaAspirantes td,
+table#tablaConstancias td {
+    vertical-align: middle;
+}
+
+.accion-btn {
+    margin: 0 .15rem;
+}
+
+#toastContainer {
+    z-index: 9999;
+}

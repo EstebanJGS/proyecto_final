@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es" class="light-style customizer-hide" dir="ltr" data-theme="theme-default"
+      th:attr="data-assets-path=@{/dist/}" data-template="vertical-menu-template-free"
+      xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Registro de aspirantes - SiReSe', false)}"></head>
+<body>
+<div class="container-xxl">
+    <div class="authentication-wrapper authentication-basic container-p-y">
+        <div class="authentication-inner">
+            <div class="card">
+                <div class="card-body">
+                    <div class="app-brand justify-content-center mb-2">
+                        <a th:href="@{/registro}" class="app-brand-link gap-2">
+                            <span class="app-brand-logo demo">
+                                <i class="bx bxs-graduation" style="font-size:2.2rem;color:#696cff;"></i>
+                            </span>
+                            <span class="app-brand-text demo text-body fw-bolder" style="color:#696cff;">SiReSe</span>
+                        </a>
+                    </div>
+                    <h4 class="mb-1 text-center">Enfrenta un nuevo reto</h4>
+                    <p class="mb-4 text-center text-muted">Tu nos inspiras. Registrate como aspirante.</p>
+
+                    <!-- Mensajes (exito / error) -->
+                    <div id="registroAlert" class="alert d-none" role="alert"></div>
+
+                    <form id="formRegistro" class="mb-3" novalidate>
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label">Nombre:</label>
+                            <input type="text" class="form-control" id="nombre" name="nombre"
+                                   placeholder="Nombre completo" required minlength="3"/>
+                            <div class="invalid-feedback">Ingresa tu nombre completo.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="telefono" class="form-label">Telefono (10 digitos):</label>
+                            <input type="tel" class="form-control" id="telefono" name="telefono"
+                                   placeholder="4921234567" required pattern="[0-9]{10}" maxlength="10"/>
+                            <div class="invalid-feedback">El telefono debe tener exactamente 10 digitos.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email:</label>
+                            <input type="email" class="form-control" id="email" name="email"
+                                   placeholder="correo@ejemplo.com" required/>
+                            <div class="invalid-feedback" id="emailFeedback">Ingresa un correo valido.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="carreraId" class="form-label">Selecciona una carrera:</label>
+                            <select class="form-select" id="carreraId" name="carreraId" required>
+                                <option value="">Cargando carreras...</option>
+                            </select>
+                            <div class="invalid-feedback">Selecciona una carrera.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <button class="btn btn-primary d-grid w-100" type="submit" id="btnEnviar">Enviar</button>
+                        </div>
+                    </form>
+
+                    <p class="text-center">
+                        <a th:href="@{/login}"><small>Acceso de administrador</small></a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<th:block th:replace="~{fragments/scripts :: scripts(false, '/dist/js/register.js')}"></th:block>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es" class="light-style layout-menu-fixed" dir="ltr" data-theme="theme-default"
+      th:attr="data-assets-path=@{/dist/}" data-template="vertical-menu-template-free"
+      xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Aspirantes - SiReSe', true)}"></head>
+<body>
+<div class="layout-wrapper layout-content-navbar">
+    <div class="layout-container">
+        <aside th:replace="~{fragments/sidebar :: sidebar('aspirantes')}"></aside>
+
+        <div class="layout-page">
+            <nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+            <div class="content-wrapper">
+                <div class="container-xxl flex-grow-1 container-p-y">
+
+                    <h4 class="fw-bold py-3 mb-4">Mantenimiento de Aspirantes</h4>
+
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">Listado Aspirantes</h5>
+                            <button type="button" class="btn btn-success" id="btnCorreoMasivo">
+                                <i class="bx bx-envelope me-1"></i> Correo masivo
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table id="tablaAspirantes" class="table table-hover" style="width:100%">
+                                    <thead>
+                                    <tr>
+                                        <th>Nombre</th>
+                                        <th>Correo</th>
+                                        <th class="text-center">Acciones</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <footer class="content-footer footer bg-footer-theme">
+                    <div class="container-xxl py-2"><span class="text-muted">SiReSe &copy; 2026 - UPIIZ IPN</span></div>
+                </footer>
+                <div class="content-backdrop fade"></div>
+            </div>
+        </div>
+    </div>
+    <div class="layout-overlay layout-menu-toggle"></div>
+</div>
+
+<!-- ============ MODAL CORREO MASIVO ============ -->
+<div class="modal fade" id="modalCorreoMasivo" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <form id="formCorreoMasivo" novalidate>
+                <div class="modal-header">
+                    <h5 class="modal-title">Correo masivo a todos los aspirantes</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label" for="asuntoMasivo">Asunto</label>
+                        <input type="text" class="form-control" id="asuntoMasivo" placeholder="Indique asunto"
+                               required/>
+                        <div class="invalid-feedback">El asunto es obligatorio.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="mensajeMasivo">Mensaje</label>
+                        <textarea class="form-control" id="mensajeMasivo" rows="4" placeholder="Indique mensaje"
+                                  required></textarea>
+                        <div class="invalid-feedback">El mensaje es obligatorio.</div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success">Enviar</button>
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ============ MODAL CORREO INDIVIDUAL ============ -->
+<div class="modal fade" id="modalCorreoIndividual" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <form id="formCorreoIndividual" novalidate>
+                <div class="modal-header">
+                    <h5 class="modal-title">Correo a: <span id="correoDestinatario"></span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="aspiranteIdCorreo"/>
+                    <div class="mb-3">
+                        <label class="form-label" for="asuntoIndividual">Asunto</label>
+                        <input type="text" class="form-control" id="asuntoIndividual" placeholder="Indique asunto"
+                               required/>
+                        <div class="invalid-feedback">El asunto es obligatorio.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="mensajeIndividual">Mensaje</label>
+                        <textarea class="form-control" id="mensajeIndividual" rows="4" placeholder="Indique mensaje"
+                                  required></textarea>
+                        <div class="invalid-feedback">El mensaje es obligatorio.</div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-warning">Enviar</button>
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ============ MODAL VER DATOS ============ -->
+<div class="modal fade" id="modalVerAspirante" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Aspirante: <span id="verNombreTitulo"></span></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label">Nombre</label>
+                    <input type="text" class="form-control" id="verNombre" readonly/>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Telefono</label>
+                    <input type="text" class="form-control" id="verTelefono" readonly/>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="text" class="form-control" id="verEmail" readonly/>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Carrera</label>
+                    <input type="text" class="form-control" id="verCarrera" readonly/>
+                </div>
+                <div class="mb-0">
+                    <label class="form-label">Matricula</label>
+                    <input type="text" class="form-control" id="verMatricula" readonly/>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============ MODAL CONSTANCIA PDF ============ -->
+<div class="modal fade" id="modalConstancia" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Constancia: <span id="constanciaNombre"></span></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <iframe id="constanciaFrame" src="" style="width:100%;height:70vh;border:0;"></iframe>
+            </div>
+            <div class="modal-footer">
+                <a id="constanciaDescargar" class="btn btn-primary" href="#" target="_blank">
+                    <i class="bx bx-download me-1"></i> Abrir / Descargar
+                </a>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<th:block th:replace="~{fragments/scripts :: scripts(true, '/dist/js/crud-aspirantes.js')}"></th:block>
+</body>
+</html>

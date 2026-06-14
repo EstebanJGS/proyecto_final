@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es" class="light-style customizer-hide" dir="ltr" data-theme="theme-default"
+      th:attr="data-assets-path=@{/dist/}" data-template="vertical-menu-template-free"
+      xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Iniciar sesion - SiReSe', false)}"></head>
+<body>
+<div class="container-xxl">
+    <div class="authentication-wrapper authentication-basic container-p-y">
+        <div class="authentication-inner">
+            <div class="card">
+                <div class="card-body">
+                    <div class="app-brand justify-content-center mb-2">
+                        <a th:href="@{/login}" class="app-brand-link gap-2">
+                            <span class="app-brand-logo demo">
+                                <i class="bx bxs-graduation" style="font-size:2.2rem;color:#696cff;"></i>
+                            </span>
+                            <span class="app-brand-text demo text-body fw-bolder" style="color:#696cff;">SiReSe</span>
+                        </a>
+                    </div>
+                    <h4 class="mb-2 text-center">Acceso de administrador</h4>
+                    <p class="mb-4 text-center">Sistema de Registro de Aspirantes</p>
+
+                    <!-- Mensaje de error -->
+                    <div id="loginAlert" class="alert alert-danger d-none" role="alert"></div>
+
+                    <form id="formLogin" class="mb-3" novalidate>
+                        <div class="mb-3">
+                            <label for="usuario" class="form-label">Usuario:</label>
+                            <input type="text" class="form-control" id="usuario" name="usuario"
+                                   placeholder="Ingrese su usuario" autofocus required/>
+                        </div>
+                        <div class="mb-3 form-password-toggle">
+                            <label class="form-label" for="password">Contrasena:</label>
+                            <div class="input-group input-group-merge">
+                                <input type="password" id="password" class="form-control" name="password"
+                                       placeholder="&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;" required/>
+                                <span class="input-group-text cursor-pointer"><i class="bx bx-hide"></i></span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <button class="btn btn-primary d-grid w-100" type="submit" id="btnIngresar">Ingresar</button>
+                        </div>
+                    </form>
+
+                    <p class="text-center">
+                        <a th:href="@{/registro}"><small>Ir al registro de aspirantes</small></a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<th:block th:replace="~{fragments/scripts :: scripts(false, '/dist/js/login.js')}"></th:block>
+</body>
+</html>
