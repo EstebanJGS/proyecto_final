@@ -1,0 +1,10 @@
+target/
+.git/
+.idea/
+*.iml
+_sneat_extract/
+_repo_check/
+.env
+HELP.md
+README.md
+database/

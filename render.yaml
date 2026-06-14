@@ -1,0 +1,26 @@
+# Blueprint de despliegue para Render (https://render.com)
+# La base de datos es MySQL en Aiven; aqui solo se define el servicio web.
+services:
+  - type: web
+    name: sirese-proyectofinal
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      # Render asigna PORT automaticamente.
+      - key: DB_URL
+        sync: false          # jdbc:mysql://HOST:PUERTO/defaultdb?sslMode=REQUIRED
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false          # correo que recibe el aviso de nuevos registros
+      - key: MAIL_HOST
+        value: smtp.gmail.com
+      - key: MAIL_PORT
+        value: "587"
+      - key: MAIL_USER
+        sync: false          # cuenta de correo emisora
+      - key: MAIL_PASS
+        sync: false          # contrasena de aplicacion
