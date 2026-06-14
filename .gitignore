@@ -1,0 +1,32 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### IDEs ###
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+
+### Build ###
+*.class
+*.log
+
+### OS ###
+.DS_Store
+Thumbs.db
+
+### Herramientas / IDE asistentes ###
+.claude/
+.github/modernize/
+*.original
+
+### Local secrets (NO subir credenciales) ###
+.env
+application-local.properties
